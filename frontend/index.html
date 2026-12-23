@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkStreamly – Freelance Project & Payment Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="gradient-orb orb-primary"></div>
+    <div class="gradient-orb orb-secondary"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar glass-card">
+      <div class="brand">
+        <span class="brand-badge">WS</span>
+        <div>
+          <div class="brand-name">WorkStreamly</div>
+          <div class="brand-sub">Freelance Project &amp; Payment Tracker</div>
+        </div>
+      </div>
+      <div id="status-toast" class="toast" role="status" aria-live="polite"></div>
+    </header>
+
+    <!-- Cinematic Hero Banner -->
+    <section class="hero-banner glass-card">
+      <div class="hero-content">
+        <span class="hero-pill">MySQL + Express Workspace</span>
+        <h1>WorkStreamly – Freelance Project &amp; Payment Tracker</h1>
+        <p class="hero-tagline">Manage Projects. Track Payments. Stay in Flow.</p>
+        <p class="hero-desc">
+          Centralize client deliverables, deadlines, milestones, and payment balances in one clean workspace.
+        </p>
+      </div>
+    </section>
+
+    <!-- KPI Summary Row -->
+    <section class="stats-grid" aria-label="Dashboard Summary">
+      <div class="stat-card glass-card">
+        <span class="stat-label">Total Projects</span>
+        <strong id="stat-total-projects" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card glass-card">
+        <span class="stat-label">Earnings Collected</span>
+        <strong id="stat-total-earnings" class="stat-value accent-emerald">$0.00</strong>
+      </div>
+      <div class="stat-card glass-card">
+        <span class="stat-label">Pending Balance</span>
+        <strong id="stat-pending-balance" class="stat-value accent-amber">$0.00</strong>
+      </div>
+      <div class="stat-card glass-card">
+        <span class="stat-label">Completed</span>
+        <strong id="stat-completed-projects" class="stat-value accent-cyan">0</strong>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Form Card + Table Card -->
+    <main class="workspace-grid">
+      <!-- Add / Edit Form Card -->
+      <section class="form-card glass-card">
+        <div class="card-header">
+          <h2 id="form-title">Add New Project</h2>
+          <button type="button" id="cancel-edit-btn" class="btn btn-ghost hidden">Cancel Edit</button>
+        </div>
+
+        <form id="project-form" novalidate>
+          <input type="hidden" id="project_id" name="project_id" />
+
+          <div class="form-group">
+            <label for="project_title">Project Title</label>
+            <input
+              type="text"
+              id="project_title"
+              name="project_title"
+              placeholder="e.g., SaaS Landing Page & CMS"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="client_id">Client</label>
+              <select id="client_id" name="client_id" required>
+                <option value="">Select client...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="category_id">Category</label>
+              <select id="category_id" name="category_id" required>
+                <option value="">Select category...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="deadline">Deadline</label>
+              <input type="date" id="deadline" name="deadline" required />
+            </div>
+
+            <div class="form-group">
+              <label for="status">Project Status</label>
+              <select id="status" name="status" required>
+                <option value="In Progress">In Progress</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="total_amount">Total Fee ($)</label>
+              <input
+                type="number"
+                id="total_amount"
+                name="total_amount"
+                step="0.01"
+                min="0"
+                placeholder="1500.00"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="amount_paid">Paid So Far ($)</label>
+              <input
+                type="number"
+                id="amount_paid"
+                name="amount_paid"
+                step="0.01"
+                min="0"
+                placeholder="500.00"
+              />
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary full-width">
+            Save Project
+          </button>
+        </form>
+      </section>
+
+      <!-- Filters & Data Table Card -->
+      <section class="table-card glass-card">
+        <div class="card-header table-toolbar">
+          <div>
+            <h2>Active &amp; Past Projects</h2>
+            <p class="card-subtitle">Live MySQL records with client, category, progress &amp; balance tracking</p>
+          </div>
+
+          <div class="filters">
+            <select id="filter-category" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+            </select>
+            <select id="filter-status" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Client</th>
+                <th>Deadline</th>
+                <th>Deliverables</th>
+                <th>Fee &amp; Balance</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projects-tbody">
+              <tr>
+                <td colspan="7" class="empty-cell">Loading projects from MySQL...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
